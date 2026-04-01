@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and manage your enrolled courses.">
+  <title>My Courses — Student Portal</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="nav">
+      <div class="nav-inner">
+        <span class="nav-brand">Student Portal</span>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/dashboard.html">Dashboard</a></li>
+          <li><a href="/courses.html">Courses</a></li>
+          <li><a href="/my-courses.html" class="active">My Courses</a></li>
+          <li><button class="nav-logout" id="logout-btn">Sign Out</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <div class="container">
+        <div class="page-header">
+          <h1>My Courses</h1>
+          <p>Courses you are currently enrolled in</p>
+        </div>
+
+        <div id="enrollments-container">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Drop confirmation modal -->
+  <div class="modal-overlay" id="drop-modal">
+    <div class="modal">
+      <h3>Drop this course?</h3>
+      <p id="drop-modal-text">You will be unenrolled and the seat will be released.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="drop-cancel-btn">Cancel</button>
+        <button class="btn btn-danger" id="drop-confirm-btn" style="border: none; background-color: var(--color-danger); color: #fff; height: 44px; font-size: 0.9375rem; padding: 0 24px;">Drop Course</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/my-courses.js"></script>
+</body>
+</html>

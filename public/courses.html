@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse and enroll in available courses for the current semester.">
+  <title>Courses — Student Portal</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="nav">
+      <div class="nav-inner">
+        <span class="nav-brand">Student Portal</span>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/dashboard.html">Dashboard</a></li>
+          <li><a href="/courses.html" class="active">Courses</a></li>
+          <li><a href="/my-courses.html">My Courses</a></li>
+          <li><button class="nav-logout" id="logout-btn">Sign Out</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-area">
+      <div class="container">
+        <div class="page-header">
+          <h1>Courses</h1>
+          <p>Browse available courses and enroll for the semester</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <input type="text" id="search-input" placeholder="Search by title, code, or instructor">
+          </div>
+          <select class="filter-select" id="filter-department">
+            <option value="">All Departments</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="English">English</option>
+            <option value="Business">Business</option>
+            <option value="Psychology">Psychology</option>
+          </select>
+        </div>
+
+        <div id="courses-container">
+          <div class="loading-spinner">
+            <div class="spinner"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/courses.js"></script>
+</body>
+</html>
